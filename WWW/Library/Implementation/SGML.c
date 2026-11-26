@@ -1,5 +1,5 @@
 /*
- * $LynxId: SGML.c,v 1.197 2026/10/15 23:08:34 tom Exp $
+ * $LynxId: SGML.c,v 1.198 2026/11/26 12:12:38 tom Exp $
  *
  *			General SGML Parser code		SGML.c
  *			========================
@@ -10,6 +10,8 @@
  *	and a target HTStructured object at which to throw the parsed stuff.
  *
  *	 6 Feb 93  Binary searches used. Interface modified.
+ *
+ * Copyright 1997-2025,2026 Thomas E. Dickey
  */
 
 #define HTSTREAM_INTERNAL 1

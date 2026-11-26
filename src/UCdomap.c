@@ -1,5 +1,5 @@
 /*
- * $LynxId: UCdomap.c,v 1.119 2026/10/14 08:18:33 tom Exp $
+ * $LynxId: UCdomap.c,v 1.120 2026/11/24 01:04:47 tom Exp $
  *
  *  UCdomap.c
  *  =========
@@ -88,6 +88,8 @@
 #include <cp866u_uni.h>		/* Ukrainian Cyrillic (866) */
 #include <koi8u_uni.h>		/* Ukrainian Cyrillic (koi8-u */
 #include <pt154_uni.h>		/* Cyrillic-Asian (PT154) */
+
+#define ICONV_ERR (iconv_t)-1
 
 #ifdef CAN_AUTODETECT_DISPLAY_CHARSET
 int auto_display_charset = -1;
@@ -968,14 +970,14 @@ int UCTransUniCharStr(char *outbuf,
 	     */
 	    HTSprintf0(&tocode, "%s//TRANSLIT", LYCharSet_UC[charset_out].MIMEname);
 	    cd = iconv_open(tocode, "UTF-16BE");
-	    if (cd == (iconv_t) -1) {
+	    if (cd == ICONV_ERR) {
 		/*
 		 * Try again, without TRANSLIT
 		 */
 		HTSprintf0(&tocode, "%s", LYCharSet_UC[charset_out].MIMEname);
 		cd = iconv_open(tocode, "UTF-16BE");
 
-		if (cd == (iconv_t) -1) {
+		if (cd == ICONV_ERR) {
 		    CTRACE((tfp,
 			    "Warning: Cannot transcode form charset %s to %s!\n",
 			    "UTF-16BE", tocode));
@@ -1153,10 +1155,12 @@ UCode_t UCTransJPToUni(char *inbuf,
     olen = (size_t) buflen;
 
     cd = iconv_open("UTF-16BE", LYCharSet_UC[charset_in].MIMEname);
-    (void) iconv(cd, (ICONV_CONST char **) &pin, &ilen, &pout, &olen);
-    iconv_close(cd);
-    if ((ilen == 0) && (olen == 0)) {
-	return (((unsigned char) outbuf[0]) << 8) + (unsigned char) outbuf[1];
+    if (cd != ICONV_ERR) {
+	(void) iconv(cd, (ICONV_CONST char **) &pin, &ilen, &pout, &olen);
+	iconv_close(cd);
+	if ((ilen == 0) && (olen == 0)) {
+	    return (((unsigned char) outbuf[0]) << 8) + (unsigned char) outbuf[1];
+	}
     }
     return ucCannotConvert;
 }
@@ -1228,6 +1232,8 @@ UCode_t UCTransToUni(int ch_in,
 		    buffer[0] = (char) ch_in;
 		    buffer[1] = 0;
 		    cd = iconv_open("UTF-16BE", "Shift_JIS");
+		    if (cd == ICONV_ERR)
+			return ucCannotConvert;
 		    ilen = 1;
 		    (void) iconv(cd, (ICONV_CONST char **) &pin, &ilen, &pout, &olen);
 		    iconv_close(cd);
@@ -1241,6 +1247,8 @@ UCode_t UCTransToUni(int ch_in,
 		    buffer[2] = 0;
 
 		    cd = iconv_open("UTF-16BE", "Shift_JIS");
+		    if (cd == ICONV_ERR)
+			return ucCannotConvert;
 		    (void) iconv(cd, (ICONV_CONST char **) &pin, &ilen, &pout, &olen);
 		    iconv_close(cd);
 		    inx = 0;
@@ -1263,6 +1271,8 @@ UCode_t UCTransToUni(int ch_in,
 		    buffer[2] = 0;
 
 		    cd = iconv_open("UTF-16BE", "EUC-JP");
+		    if (cd == ICONV_ERR)
+			return ucCannotConvert;
 		    (void) iconv(cd, (ICONV_CONST char **) &pin, &ilen, &pout, &olen);
 		    iconv_close(cd);
 		    inx = 0;

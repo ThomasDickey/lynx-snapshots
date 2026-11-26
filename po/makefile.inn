@@ -1,6 +1,7 @@
-# $LynxId: makefile.inn,v 1.34 2025/01/07 18:33:28 tom Exp $
+# $LynxId: makefile.inn,v 1.36 2026/11/26 15:23:37 tom Exp $
 #
 # Makefile for program source directory in GNU NLS utilities package.
+# Copyright 1998-2025,2026 Thomas E. Dickey
 # Copyright (C) 1995, 1996, 1997 by Ulrich Drepper <drepper@gnu.ai.mit.edu>
 #
 # This file may be copied and used freely without restrictions.  It can

@@ -1,12 +1,15 @@
 /*
+ * $LynxId: mktime.c,v 1.7 2026/11/26 11:44:06 tom Exp $
+ */
+/*
  * mktime.c -- converts a struct tm into a time_t
  *
+ * Copyright 1997-2010,2026 Thomas E. Dickey
  * Copyright (C) 1997 Free Software Foundation, Inc.
  *
  * This program is free software; you can redistribute it and/or modify it under
  * the terms of the GNU General Public License as published by the Free
- * Software Foundation; either version 2, or (at your option) any later
- * version.
+ * Software Foundation, version 2.
  *
  * This program is distributed in the hope that it will be useful, but WITHOUT
  * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or

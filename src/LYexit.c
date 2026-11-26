@@ -1,6 +1,7 @@
 /*
- * $LynxId: LYexit.c,v 1.38 2020/02/25 10:14:48 tom Exp $
+ * $LynxId: LYexit.c,v 1.39 2026/11/26 12:07:04 tom Exp $
  *
+ *	Copyright 1997-2020,2026 Thomas E. Dickey
  *	Copyright (c) 1994, University of Kansas, All Rights Reserved
  *	(most of this file was rewritten in 1996 and 2004).
  */

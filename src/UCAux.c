@@ -1,5 +1,5 @@
 /*
- * $LynxId: UCAux.c,v 1.64 2026/10/13 19:42:50 tom Exp $
+ * $LynxId: UCAux.c,v 1.65 2026/11/23 08:34:17 tom Exp $
  */
 #include <HTUtils.h>
 
@@ -191,7 +191,7 @@ void UCSetTransParams(UCTransParams * pT, int cs_in,
 	/*
 	 * Initialize local flags.  - FM
 	 */
-	BOOL intm_ucs = FALSE;
+	BOOL intm_ucs;
 
 	/*
 	 * Set this element if we want to treat the input as CJK.  - FM

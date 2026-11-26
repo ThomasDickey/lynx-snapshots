@@ -1,5 +1,5 @@
 /*
- * $LynxId: HTTLS.c,v 1.24 2026/10/16 18:51:48 tom Exp $
+ * $LynxId: HTTLS.c,v 1.25 2026/11/23 00:53:14 Dickson.Wu Exp $
  *
  *                          TRANSPORT LAYER SECURITY
  *
@@ -179,7 +179,7 @@ static int HTSSLCallback(int preverify_ok, X509_STORE_CTX * x509_ctx GCC_UNUSED)
     FREE(msg);
 #endif
 
-    if (!(preverify_ok || ssl_okay || ssl_noprompt)) {
+    if (!(preverify_ok || ssl_okay || ssl_noprompt == FORCE_PROMPT_YES)) {
 #ifdef USE_X509_SUPPORT
 	SSL_single_prompt(&msg,
 			  X509_verify_cert_error_string((long)

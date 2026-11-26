@@ -1,5 +1,5 @@
 /*
- * $LynxId: HTString.c,v 1.91 2026/10/15 23:07:25 tom Exp $
+ * $LynxId: HTString.c,v 1.92 2026/11/23 09:23:13 tom Exp $
  *
  *	Case-independent string comparison		HTString.c
  *
@@ -1521,9 +1521,9 @@ bstring *HTBprintf(bstring **pstr, const char *fmt, ...)
 void trace_bstring2(const char *text,
 		    int size)
 {
-    int n;
-
     if (text != NULL) {
+	int n;
+
 	for (n = 0; n < size; ++n) {
 	    int ch = UCH(text[n]);
 

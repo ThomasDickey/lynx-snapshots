@@ -1,5 +1,5 @@
 /*
- * $LynxId: HTTP.c,v 1.210 2026/10/05 16:16:43 tom Exp $
+ * $LynxId: HTTP.c,v 1.211 2026/11/23 22:37:36 tom Exp $
  *
  * HyperText Transfer Protocol	- Client implementation		HTTP.c
  * ===========================
@@ -41,7 +41,7 @@ BOOL redirect_post_content = FALSE;	/* Don't convert to GET? */
 
 #ifdef USE_SSL
 
-SSL * SSL_handle = NULL;
+SSL *SSL_handle = NULL;
 
 #define HTTP_NETREAD(sock, buff, size, handle) \
 	(handle \
@@ -1238,20 +1238,19 @@ static int HTLoadHTTP(const char *arg,
 	    {
 		break;
 	    }
+
 	    line_buffer[length + status] = 0;
 
-	    if (line_buffer) {
-		FREE(line_kept_clean);
-		line_kept_clean = (char *) malloc((unsigned) buffer_length *
-						  sizeof(char));
+	    FREE(line_kept_clean);
+	    line_kept_clean = (char *) malloc((unsigned) buffer_length *
+					      sizeof(char));
 
-		if (line_kept_clean == NULL)
-		    outofmem(__FILE__, "HTLoadHTTP");
-		MemCpy(line_kept_clean, line_buffer, buffer_length);
+	    if (line_kept_clean == NULL)
+		outofmem(__FILE__, "HTLoadHTTP");
+	    MemCpy(line_kept_clean, line_buffer, buffer_length);
 #ifdef SH_EX			/* FIX BUG by kaz@maczuka.hitachi.ibaraki.jp */
-		real_length_of_line = length + status;
+	    real_length_of_line = length + status;
 #endif
-	    }
 
 	    eol = StrChr(line_buffer + length, LF);
 	    /* Do we *really* want to do this? */

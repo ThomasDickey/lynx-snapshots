@@ -1,5 +1,5 @@
 /*
- * $LynxId: LYLeaks.h,v 1.19 2020/01/21 22:05:46 tom Exp $
+ * $LynxId: LYLeaks.h,v 1.21 2026/11/26 11:22:02 tom Exp $
  */
 #ifndef __LYLEAKS_H
 /*
@@ -9,8 +9,9 @@
 #define __LYLEAKS_H
 
 /*
+ *  Copyright 1997-2020,2026 Thomas E. Dickey
  *  Copyright (c) 1994, University of Kansas, All Rights Reserved
- *
+ * ---------------------------------------------------------------------------
  *  Include File:	LYLeaks.h
  *  Purpose:		Header to convert requests for allocation to Lynx
  *			custom functions to track memory leaks.

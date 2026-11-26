@@ -1,5 +1,5 @@
 /*
- * $LynxId: HTAtom.c,v 1.22 2018/03/06 09:46:58 tom Exp $
+ * $LynxId: HTAtom.c,v 1.24 2026/11/26 12:18:14 tom Exp $
  *
  *			Atoms: Names to numbers			HTAtom.c
  *			=======================
@@ -12,8 +12,9 @@
  *
  * Authors:
  *	TBL	Tim Berners-Lee, WorldWideWeb project, CERN
- *	(c) Copyright CERN 1991 - See Copyright.html
  *
+ *	Copyright 1998-2018,2026 Thomas E. Dickey
+ *	Copyright CERN 1991 - See Copyright.html
  */
 
 #include <HTUtils.h>

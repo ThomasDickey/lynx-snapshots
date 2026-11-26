@@ -1,4 +1,4 @@
-/* $LynxId: LYStrings.c,v 1.290 2026/10/13 19:34:05 tom Exp $ */
+/* $LynxId: LYStrings.c,v 1.291 2026/11/26 14:36:44 Takeshi.Hataguchi Exp $ */
 #include <HTUtils.h>
 #include <HTCJK.h>
 #include <UCAux.h>
@@ -5670,6 +5670,27 @@ const char *LYno_attr_char_strstr(const char *haystack,
 }
 
 /*
+ * Display width of the character at p: for UTF-8 text, count the cells that a
+ * (possibly double-width) character occupies if count_gcells is set.
+ */
+static int mb_char_cells(const char *p, int utf_flag, int count_gcells)
+{
+    int result = 1;
+
+    if (count_gcells && utf_flag && is8bits(*p) && !IS_UTF_EXTRA(*p)) {
+	size_t extra = utf8_length(utf_flag, p);
+
+	if (extra != 0) {
+	    int w = LYstrExtent2(p, (int) (extra + 1));
+
+	    if (w > 0)
+		result = w;
+	}
+    }
+    return result;
+}
+
+/*
  * LYno_attr_mbcs_case_strstr finds the first occurrence of the string pointed
  * to by needle in the string pointed to by haystack.  It takes account of
  * MultiByte Character Sequences (UTF8).  The physical lengths of the displayed
@@ -5712,7 +5733,7 @@ const char *LYno_attr_mbcs_case_strstr(const char *haystack,
 		int offset;
 
 		offset = len;
-		len++;
+		len += mb_char_cells(haystack, utf_flag, count_gcells);
 
 		refptr = (haystack + 1);
 		tstptr = (needle + 1);
@@ -5769,7 +5790,7 @@ const char *LYno_attr_mbcs_case_strstr(const char *haystack,
 			}
 
 			if (!IS_UTF_EXTRA(*tstptr)) {
-			    tarlen++;
+			    tarlen += mb_char_cells(tstptr, utf_flag, count_gcells);
 			}
 			refptr++;
 			tstptr++;
@@ -5797,7 +5818,7 @@ const char *LYno_attr_mbcs_case_strstr(const char *haystack,
 		    if (count_gcells)
 			len++;
 		}
-		len++;
+		len += mb_char_cells(haystack, utf_flag, count_gcells);
 	    }
 	}
     }
@@ -5847,7 +5868,7 @@ const char *LYno_attr_mbcs_strstr(const char *haystack,
 		int offset;
 
 		offset = len;
-		len++;
+		len += mb_char_cells(haystack, utf_flag, count_gcells);
 
 		refptr = (haystack + 1);
 		tstptr = (needle + 1);
@@ -5905,7 +5926,7 @@ const char *LYno_attr_mbcs_strstr(const char *haystack,
 			}
 
 			if (!IS_UTF_EXTRA(*tstptr)) {
-			    tarlen++;
+			    tarlen += mb_char_cells(tstptr, utf_flag, count_gcells);
 			}
 			refptr++;
 			tstptr++;
@@ -5932,7 +5953,7 @@ const char *LYno_attr_mbcs_strstr(const char *haystack,
 		    if (count_gcells)
 			len++;
 		}
-		len++;
+		len += mb_char_cells(haystack, utf_flag, count_gcells);
 	    }
 	}
     }

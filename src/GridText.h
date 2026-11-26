@@ -1,5 +1,5 @@
 /*
- * $LynxId: GridText.h,v 1.75 2026/10/15 23:44:02 tom Exp $
+ * $LynxId: GridText.h,v 1.76 2026/11/23 08:44:40 tom Exp $
  *
  * Specialities of GridText as subclass of HText
  */
@@ -103,7 +103,7 @@ US-ASCII control characters <32 which are not defined in Unicode standard
     extern const char *HText_getTitle(void);
     extern const char *HText_getSugFname(void);
     extern void HTCheckFnameForCompression(char **fname,
-					   HTParentAnchor *anchor,
+					   const HTParentAnchor *anchor,
 					   int strip_ok);
     extern const char *HText_getLastModified(void);
     extern const char *HText_getDate(void);
@@ -121,7 +121,7 @@ US-ASCII control characters <32 which are not defined in Unicode standard
     extern void HText_setMainTextOwner(const char *owner);
     extern void print_wwwfile_to_fd(FILE *fp, int is_email, int is_reply);
     extern BOOL HText_select(HText *text);
-    extern BOOL HText_POSTReplyLoaded(DocInfo *doc);
+    extern BOOL HText_POSTReplyLoaded(const DocInfo *doc);
     extern BOOL HTFindPoundSelector(const char *selector);
     extern int HTGetRelLinkNum(int num, int rel, int cur);
     extern int HTGetLinkInfo(int number,

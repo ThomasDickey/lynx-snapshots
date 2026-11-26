@@ -1,5 +1,5 @@
 /*
- * $LynxId: userdefs.h,v 1.443 2026/10/18 09:14:48 tom Exp $
+ * $LynxId: userdefs.h,v 1.445 2026/11/26 11:56:49 tom Exp $
  *
  * Lynx - Hypertext navigation system
  *
@@ -1459,10 +1459,10 @@
  */
 
 #define LYNX_NAME     "Lynx"
-#define LYNX_VERSION  "2.9.3f"
+#define LYNX_VERSION  "2.9.3g"
 #define LYNX_WWW_HOME "https://lynx.invisible-island.net/"
 #define LYNX_WWW_DIST "https://lynx.invisible-island.net/current/"
-#define LYNX_DATE     "18 Oct 2026"
+#define LYNX_DATE     "26 Nov 2026"
 
 #ifdef UNICODE
 #define W32_STRING(s) L##s

@@ -1,5 +1,7 @@
 /*
- * $LynxId: LYUtils.c,v 1.317 2026/10/15 23:38:40 tom Exp $
+ * $LynxId: LYUtils.c,v 1.319 2026/11/26 14:36:44 Takeshi.Hataguchi Exp $
+ *
+ * Copyright 1997-2025,2026 Thomas E. Dickey
  */
 #include <HTUtils.h>
 #include <HTTCP.h>
@@ -479,9 +481,19 @@ int LYGetHilitePos(int cur,
 
 #ifdef SHOW_WHEREIS_TARGETS
 
+/*
+ * Display width (in cells) of the multibyte character held in tmp[].
+ */
+static int utf_cells(const char *tmp)
+{
+    int w = LYstrExtent2(tmp, (int) strlen(tmp));
+
+    return (w > 0) ? w : 1;
+}
+
 #define SKIP_GLYPHS(theFlag, theData, theOffset) \
 	(theFlag \
-	    ? LYmbcs_skip_glyphs(theData, (theOffset), theFlag) \
+	    ? LYmbcs_skip_cells(theData, (theOffset), theFlag) \
 	    : (theData + (theOffset)))
 
 /*
@@ -608,7 +620,7 @@ static BOOL show_whereis_targets(int flag,
 			TargetEmphasisON = TRUE;
 			LYaddstr(tmp);
 		    } else {
-			LYmove(hLine, (offset + 1));
+			LYmove(hLine, (offset + utf_cells(tmp)));
 		    }
 		    tmp[1] = '\0';
 		    written += (int) (utf_extra + 1);
@@ -680,7 +692,7 @@ static BOOL show_whereis_targets(int flag,
 			    TargetEmphasisON = FALSE;
 			    LYGetYX(y, offset);
 			    (void) y;
-			    LYmove(hLine, (offset + 1));
+			    LYmove(hLine, (offset + utf_cells(tmp)));
 			} else {
 			    LYaddstr(tmp);
 			}
@@ -808,7 +820,7 @@ static BOOL show_whereis_targets(int flag,
 			TargetEmphasisON = TRUE;
 			LYaddstr(tmp);
 		    } else {
-			LYmove(hLine, (offset + 1));
+			LYmove(hLine, (offset + utf_cells(tmp)));
 		    }
 		    tmp[1] = '\0';
 		    written += (int) (utf_extra + 1);
@@ -880,7 +892,7 @@ static BOOL show_whereis_targets(int flag,
 			    LYstopTargetEmphasis();
 			    TargetEmphasisON = FALSE;
 			    LYGetYX(y, offset);
-			    LYmove(hLine, (offset + 1));
+			    LYmove(hLine, (offset + utf_cells(tmp)));
 			} else {
 			    LYaddstr(tmp);
 			}
@@ -1000,7 +1012,7 @@ static BOOL show_whereis_targets(int flag,
 				    LYstopTargetEmphasis();
 				    TargetEmphasisON = FALSE;
 				    LYGetYX(y, offset);
-				    LYmove(hLine, (offset + 1));
+				    LYmove(hLine, (offset + utf_cells(tmp)));
 				} else {
 				    LYaddstr(tmp);
 				}
@@ -1132,6 +1144,7 @@ void LYhighlight(int flag,
     int hi_count;
     int hi_offset;
     int title_adjust = (no_title ? -TITLE_LINES : 0);
+    int col;
     char tmp[7];
     const char *hi_string;
 
@@ -1252,9 +1265,11 @@ void LYhighlight(int flag,
 	    lynx_start_link_color(flag == TRUE, links[cur].inUnderline);
 #endif
 
-	    for (i = 0; (tmp[0] = hi_string[i]) != '\0'
-		 && (i + hi_offset) < LYcols; i++) {
+	    for (i = 0, col = 0; (tmp[0] = hi_string[i]) != '\0'
+		 && (col + hi_offset) < LYcols; i++) {
 		if (!IsSpecialAttrChar(hi_string[i])) {
+		    size_t utf_extra = utf8_length(utf_flag, hi_string + i);
+
 		    /*
 		     * For CJK strings, by Masanobu Kimura.
 		     */
@@ -1262,8 +1277,17 @@ void LYhighlight(int flag,
 			tmp[1] = hi_string[++i];
 			LYaddstr(tmp);
 			tmp[1] = '\0';
+			col += 2;
+		    } else if (utf_extra != 0) {
+			/* write the whole UTF-8 sequence at once */
+			LYStrNCpy(&tmp[1], &hi_string[i + 1], utf_extra);
+			i += (int) utf_extra;
+			LYaddstr(tmp);
+			col += utf_cells(tmp);
+			tmp[1] = '\0';
 		    } else {
 			LYaddstr(tmp);
+			col++;
 		    }
 		}
 	    }
@@ -5656,8 +5680,7 @@ This file is part of the GNU C Library.
 
 The GNU C Library is free software; you can  redistribute it and/or
 modify it under the terms of the GNU Library General  Public License as
-published by the Free Software Foundation; either  version 2 of the
-License, or (at your option) any later version.
+published by the Free Software Foundation, version 2.
 
 The GNU C Library is distributed in the hope that it  will be useful,
 but WITHOUT ANY WARRANTY; without even the implied  warranty of

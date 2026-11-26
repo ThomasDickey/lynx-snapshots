@@ -1,5 +1,5 @@
 /*
- * $LynxId: SGML.h,v 1.52 2026/10/15 23:25:57 tom Exp $
+ * $LynxId: SGML.h,v 1.54 2026/11/26 13:59:11 tom Exp $
  *			       SGML parse and stream definition for libwww
  *                             SGML AND STRUCTURED STREAMS
  *
@@ -13,8 +13,8 @@
  * The following aspects are from Dan Connolly's suggestions:  Binary search,
  * Structured object scheme basically, SGML content enum type.
  *
- * (c) Copyright CERN 1991 - See Copyright.html
- *
+ * Copyright 1997-2023,2026 Thomas E. Dickey
+ * Copyright 1991 CERN - See Copyright.html
  */
 #ifndef SGML_H
 #define SGML_H

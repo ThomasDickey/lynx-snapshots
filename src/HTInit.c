@@ -1,8 +1,10 @@
 /*
- * $LynxId: HTInit.c,v 1.110 2026/10/14 07:39:58 tom Exp $
+ * $LynxId: HTInit.c,v 1.111 2026/11/26 11:54:34 tom Exp $
  *
  *		Configuration-specific Initialization		HTInit.c
  *		----------------------------------------
+ *
+ * Copyright 1997-2025,2026 Thomas E. Dickey
  */
 
 /*	Define a basic set of suffixes and presentations

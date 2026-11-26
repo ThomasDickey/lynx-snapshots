@@ -1,5 +1,5 @@
 /*
- * $LynxId: GridText.c,v 1.380 2026/10/15 23:37:24 tom Exp $
+ * $LynxId: GridText.c,v 1.382 2026/11/26 14:36:44 Takeshi.Hataguchi Exp $
  *
  *		Character grid hypertext object
  *		===============================
@@ -2283,7 +2283,7 @@ static void display_page(HText *text,
 			 */
 			utf_extra = utf8_length(text->T.output_utf8, data + itmp);
 			if (utf_extra) {
-			    LYStrNCpy(&tmp[1], &line->data[itmp + 1], utf_extra);
+			    LYStrNCpy(&tmp[1], &data[itmp + 1], utf_extra);
 			    itmp += utf_extra;
 			    LYaddstr(tmp);
 			    tmp[1] = '\0';
@@ -6463,7 +6463,9 @@ int HTGetRelLinkNum(int num,
      * -- find previous closest numbered link
      */
     for (a = HTMainText->first_anchor; a; a = a->next) {
-	CTRACE((tfp, "  a->line_num=%d, a->number=%d\n", a->line_num, a->number));
+	CTRACE((tfp, "  a->line_num=%d, a->number=%d\n",
+		a->line_num,
+		a->number));
 	if (a->line_num >= scrtop)
 	    break;
 	if (a->number == 0)
@@ -6471,7 +6473,9 @@ int HTGetRelLinkNum(int num,
 	l = a;
 	curanchor = l->number;
     }
-    CTRACE((tfp, "  a=%p, l=%p, curanchor=%d\n", (const void *) a, (const void *) l, curanchor));
+    CTRACE((tfp, "  a=%p, l=%p, curanchor=%d\n",
+	    (const void *) a,
+	    (const void *) l, curanchor));
     if (on_screen) {		/* on screen but not a numbered link */
 	int curpos = links[cur].lx;
 
@@ -7115,7 +7119,7 @@ const char *HText_getSugFname(void)
  * does not indicate compression.  - kw
  */
 void HTCheckFnameForCompression(char **fname,
-				HTParentAnchor *anchor,
+				const HTParentAnchor *anchor,
 				int strip_ok)
 {
     char *fn = *fname;
@@ -7596,7 +7600,7 @@ BOOL HText_select(HText *text)
  * and isHEAD elements are identical to those of a loaded
  * (memory cached) text.  -FM
  */
-BOOL HText_POSTReplyLoaded(DocInfo *doc)
+BOOL HText_POSTReplyLoaded(const DocInfo *doc)
 {
     const HText *text = NULL;
     const HTList *cur = loaded_texts;

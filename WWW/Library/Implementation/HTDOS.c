@@ -1,6 +1,8 @@
 /*
- * $LynxId: HTDOS.c,v 1.40 2013/11/28 11:11:05 tom Exp $
+ * $LynxId: HTDOS.c,v 1.41 2013/11/28 11:11:05 tom Exp $
  *							DOS specific routines
+ *
+ * Copyright 1997-2011,2013 Thomas E. Dickey
  */
 
 #include <HTUtils.h>

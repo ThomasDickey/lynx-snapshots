@@ -1,8 +1,8 @@
 /*
- * $LynxId: tidy_tls.c,v 1.44 2025/07/21 21:50:12 tom Exp $
- * Copyright 2008-2020,2025 Thomas E. Dickey
- * with fix Copyright 2008 by Thomas Viehmann
- *
+ * $LynxId: tidy_tls.c,v 1.45 2026/11/26 11:50:49 tom Exp $
+ * Copyright 2008-2025,2026 Thomas E. Dickey
+ * Copyright 2008 by Thomas Viehmann
+ * ----------------------------------------------------------------------------
  * Required libraries:
  *	libgnutls
  *	libcrypt

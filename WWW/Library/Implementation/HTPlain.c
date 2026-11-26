@@ -1,5 +1,5 @@
 /*
- * $LynxId: HTPlain.c,v 1.70 2026/10/15 23:06:44 tom Exp $
+ * $LynxId: HTPlain.c,v 1.71 2026/11/23 09:12:12 tom Exp $
  *
  *		Plain text object		HTWrite.c
  *		=================
@@ -342,9 +342,7 @@ static void HTPlain_write(HTStream *me, const char *s, int l)
 		    }
 		    if (uck == 0) {
 			continue;
-		    } else if (uck < 0) {
-			me->U.utf_buf[0] = '\0';
-		    } else {
+		    } else if (uck > 0) {
 			c = replace_buf[0];
 			if (c && replace_buf[1]) {
 			    HText_appendText(me->text, replace_buf);

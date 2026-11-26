@@ -1,5 +1,5 @@
 /*
- * $LynxId: LYGlobalDefs.h,v 1.158 2026/10/12 17:20:56 tom Exp $
+ * $LynxId: LYGlobalDefs.h,v 1.159 2026/11/26 22:43:19 tom Exp $
  *
  * global variable definitions
  */
@@ -703,6 +703,7 @@ extern "C" {
 #include <io.h>
 #endif
 
+#ifndef __MSYS__
 #if !defined(__CYGWIN__) && defined(__CYGWIN32__)
 #define __CYGWIN__
 
@@ -716,7 +717,10 @@ extern "C" {
 #ifdef __CYGWIN__
 #define ConvertToWin32Path(p, q) \
 	cygwin_conv_to_full_win32_path(p, q);
-#else
+#endif
+#endif /* !__MSYS__ */
+
+#ifndef ConvertToWin32Path
 #define ConvertToWin32Path(p, q) \
 	q = p
 #endif

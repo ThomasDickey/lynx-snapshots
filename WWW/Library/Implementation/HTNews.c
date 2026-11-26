@@ -1,5 +1,5 @@
 /*
- * $LynxId: HTNews.c,v 1.90 2026/10/15 23:35:14 tom Exp $
+ * $LynxId: HTNews.c,v 1.91 2026/11/23 20:46:04 tom Exp $
  *
  *			NEWS ACCESS				HTNews.c
  *			===========
@@ -2298,7 +2298,7 @@ static int HTLoadNews(const char *arg,
 		list_wanted = TRUE;
 	    } else if (*(arg + 5) != '/') {
 		p1 = (arg + 5);
-	    } else if (*(arg + 5) == '/' && *(arg + 6) != '/') {
+	    } else if (*(arg + 6) != '/') {
 		p1 = (arg + 6);
 	    } else {
 		p1 = (cp ? (cp + 1) : (arg + 6));
@@ -2332,7 +2332,7 @@ static int HTLoadNews(const char *arg,
 		list_wanted = TRUE;
 	    } else if (*(arg + 6) != '/') {
 		p1 = (arg + 6);
-	    } else if (*(arg + 6) == '/' && *(arg + 7) != '/') {
+	    } else if (*(arg + 7) != '/') {
 		p1 = (arg + 7);
 	    } else {
 		p1 = (cp ? (cp + 1) : (arg + 7));

@@ -1,3 +1,6 @@
+/*
+ * $LynxId: LYexit.h,v 1.22 2026/11/26 11:27:16 tom Exp $
+ */
 #ifndef __LYEXIT_H
 /*
  *	Avoid include redundancy
@@ -5,8 +8,9 @@
 #define __LYEXIT_H
 
 /*
+ *	Copyright 1997-2021,2026 Thomas E. Dickey
  *	Copyright (c) 1994, University of Kansas, All Rights Reserved
- *
+ * ----------------------------------------------------------------------------
  *	Include File:	LYexit.h
  *	Purpose:	Provide an atexit function for libraries without such.
  *	Remarks/Portability/Dependencies/Restrictions:

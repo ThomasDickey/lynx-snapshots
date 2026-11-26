@@ -1,5 +1,5 @@
 /*
- * $LynxId: makeuctb.c,v 1.55 2026/10/15 22:39:16 tom Exp $
+ * $LynxId: makeuctb.c,v 1.56 2026/11/26 11:41:56 tom Exp $
  *
  *  makeuctb.c, derived from conmakehash.c   - kw
  *
@@ -11,11 +11,12 @@
  *  memory not allocated by kmalloc(), and doing our own memory management
  *  just for this seems like massive overkill.
  *
+ *  Copyright 1997-2025,2026 Thomas E. Dickey
  *  Copyright (C) 1995 H. Peter Anvin
  *
  *  This program is a part of the Linux kernel, and may be freely
  *  copied under the terms of the GNU General Public License (GPL),
- *  version 2, or at your option any later version.
+ *  version 2.
  */
 
 #ifndef HAVE_CONFIG_H

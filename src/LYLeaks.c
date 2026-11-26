@@ -1,9 +1,10 @@
 /*
- * $LynxId: LYLeaks.c,v 1.45 2025/01/07 23:15:27 tom Exp $
+ * $LynxId: LYLeaks.c,v 1.46 2026/11/26 11:36:53 tom Exp $
  *
+ *	Copyright 1998-2025,2026 Thomas E. Dickey
  *	Copyright (c) 1994, University of Kansas, All Rights Reserved
  *	(this file was rewritten twice - 1998/1999 and 2003/2004)
- *
+ * ---------------------------------------------------------------------------
  *	This code will be used only if LY_FIND_LEAKS is defined.
  *
  *  Revision History:

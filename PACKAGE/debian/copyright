@@ -1,4 +1,4 @@
-Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: lynx
 Upstream-Contact: Thomas E. Dickey <dickey@invisible-island.net>
 Source: https://lynx.invisible-island.net/current/
@@ -129,3 +129,9 @@ Copyright:  2024 Thomas E. Dickey
 License:    Artistic-1.0-Perl
 Comment:
  It may be copied and/or modified under the same terms as Perl.
+
+Files: config.guess config.sub
+Copyright: 1992-2021 Free Software Foundation, Inc.
+License: GPL-3
+    On Debian systems, the complete text of the GNU General
+    Public License can be found in '/usr/share/common-licenses/GPL-3'

@@ -1,5 +1,5 @@
 /*
- * $LynxId: LYMail.c,v 1.105 2026/10/15 23:09:07 tom Exp $
+ * $LynxId: LYMail.c,v 1.106 2026/11/26 22:45:15 tom Exp $
  */
 #include <HTUtils.h>
 #include <HTParse.h>
@@ -405,9 +405,8 @@ static char *blat_cmd(char *filename,
 	char bl_cmd_file[LY_MAXPATH];
 	FILE *fp;
 
-#ifdef __CYGWIN__
+#if defined(__CYGWIN__) && !defined(__MSYS__)
 	char dosname[LY_MAXPATH];
-
 #else
 	char *dosname;
 #endif

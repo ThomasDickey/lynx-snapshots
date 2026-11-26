@@ -1,5 +1,5 @@
 /*
- * $LynxId: HTFile.c,v 1.174 2026/10/16 18:52:31 tom Exp $
+ * $LynxId: HTFile.c,v 1.175 2026/11/23 08:56:46 tom Exp $
  *
  *			File Access				HTFile.c
  *			===========
@@ -2906,7 +2906,6 @@ int HTLoadFile(const char *addr,
     if (strcmp("ftp", acc_method) == 0 ||
 	(!LYSameHostname("localhost", nodename) &&
 	 !LYSameHostname(nodename, HTHostName()))) {
-	status = -1;
 	FREE(newname);
 	FREE(filename);
 	FREE(nodename);
@@ -2927,6 +2926,8 @@ int HTLoadFile(const char *addr,
 
 	free(ftp_lasthost);
 	ftp_lasthost = ftp_newhost;
+#else
+	status = -1;
 #endif /* DISABLE_FTP */
 	return status;
     } else {

@@ -1,5 +1,5 @@
 /*
- * $LynxId: HTAnchor.c,v 1.86 2026/10/15 23:33:22 tom Exp $
+ * $LynxId: HTAnchor.c,v 1.87 2026/11/26 12:14:05 tom Exp $
  *
  *	Hypertext "Anchor" Object				HTAnchor.c
  *	==========================
@@ -13,7 +13,8 @@
  *	24-Oct-1991 (JFG), written in C, browser-independent
  *	21-Nov-1991 (JFG), first complete version
  *
- *	(c) Copyright CERN 1991 - See Copyright.html
+ *	Copyright 1997-2025,2026 Thomas E. Dickey
+ *	Copyright CERN 1991 - See Copyright.html
  */
 
 #define HASH_SIZE 997		/* Arbitrary prime.  Memory/speed tradeoff */

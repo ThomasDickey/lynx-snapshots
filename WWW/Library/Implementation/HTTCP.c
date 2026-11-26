@@ -1,5 +1,5 @@
 /*
- * $LynxId: HTTCP.c,v 1.175 2026/10/15 23:35:14 tom Exp $
+ * $LynxId: HTTCP.c,v 1.177 2026/11/26 21:48:44 tom Exp $
  *
  *			Generic Communication Code		HTTCP.c
  *			==========================
@@ -640,7 +640,7 @@ static LYNX_HOSTENT *gbl_phost;	/* Pointer to host - See netdb.h */
 #if !(defined(__CYGWIN__) && defined(NSL_FORK))
 static int donelookup;
 
-static unsigned long __stdcall _fork_func(void *arg)
+static DWORD __stdcall _fork_func(void *arg)
 {
     const char *host = (const char *) arg;
     static AlignedHOSTENT aligned_full_rehostent;
@@ -2231,17 +2231,16 @@ int HTDoConnect(const char *url,
 #endif /* INET6 */
 
 #ifdef INET6
-    if (*s < 0)
+    if (*s < 0) ;
 #else
-    if (status < 0)
-#endif /* INET6 */
-    {
+    if (status < 0) {
 	/*
 	 * The connect attempt failed or was interrupted, so close up the
 	 * socket.
 	 */
 	NETCLOSE(*s);
     }
+#endif /* INET6 */
 #if !defined(DOSPATH) || defined(__DJGPP__)
 #if !defined(NO_IOCTL) || defined(USE_FCNTL)
     else {

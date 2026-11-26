@@ -1,6 +1,6 @@
-.\" $LynxId: lynx.man,v 1.203 2026/10/18 09:14:48 tom Exp $
+.\" $LynxId: lynx.man,v 1.204 2026/11/23 00:47:32 tom Exp $
 .\" **************************************************************************
-.TH LYNX 1 2026-10-18 "Lynx 2.9.3f" "Lynx \(en the \fItext\fP web browser"
+.TH LYNX 1 2026-11-22 "Lynx 2.9.3g" "Lynx \(en the \fItext\fP web browser"
 .
 .ie \n(.g \{\
 .ds `` \(lq

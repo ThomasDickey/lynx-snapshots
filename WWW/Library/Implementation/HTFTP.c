@@ -1,10 +1,12 @@
 /*
- * $LynxId: HTFTP.c,v 1.157 2026/10/15 23:33:22 tom Exp $
+ * $LynxId: HTFTP.c,v 1.159 2026/11/26 12:22:55 tom Exp $
  *
  *			File Transfer Protocol (FTP) Client
  *			for a WorldWideWeb browser
  *			===================================
  *
+ * Copyright 1997-2025,2026 Thomas E. Dickey
+ * ----------------------------------------------------------------------------
  *	A cache of control connections is kept.
  *
  * Note: Port allocation
@@ -1649,7 +1651,6 @@ static void parse_ls_line(char *line,
 	entry->file_links = (unsigned long) strtol(cp, &next, 10);
 	if (next == NULL || *next != ' ') {
 	    entry->file_links = 0;
-	    next = cp;
 	} else {
 	    cp = next;
 	}
@@ -1791,7 +1792,6 @@ static void parse_vms_dir_entry(const char *line,
 				EntryInfo *entry_info)
 {
     int i, j;
-    off_t ialloc;
     char *cp, *cpd, *cps, date[16];
     const char *sp = " ";
 
@@ -1886,6 +1886,8 @@ static void parse_vms_dir_entry(const char *line,
 
     /* Track down the size */
     if ((cpd = StrChr(cp, '/')) != NULL) {
+	off_t ialloc;
+
 	/* Appears be in used/allocated format */
 	cps = cpd;
 	while (isdigit(UCH(*(cps - 1))))
@@ -3928,7 +3930,7 @@ int HTFTPLoad(const char *name,
 	 * Act on a file or listing request, or try to figure out which we're
 	 * dealing with if we don't know yet.  - FM
 	 */
-	if (!(type) || (type && *type != 'D')) {
+	if (!(type) || (*type != 'D')) {
 	    /*
 	     * If we are retrieving a file we will (except for CMS) use
 	     * binary mode, which lets us use the size command supported by

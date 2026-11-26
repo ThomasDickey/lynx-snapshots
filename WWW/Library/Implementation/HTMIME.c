@@ -1,5 +1,5 @@
 /*
- * $LynxId: HTMIME.c,v 1.109 2026/10/05 16:20:13 tom Exp $
+ * $LynxId: HTMIME.c,v 1.112 2026/11/26 22:35:49 tom Exp $
  *
  *			MIME Message Parse			HTMIME.c
  *			==================
@@ -13,6 +13,7 @@
  * History:
  *	   Feb 92	Written Tim Berners-Lee, CERN
  *
+ * Copyright 1997-2025,2026 Thomas E. Dickey
  */
 
 #define HTSTREAM_INTERNAL 1
@@ -2272,17 +2273,16 @@ HTStream *HTMIMERedirect(HTPresentation *pres,
  *
  *  This program is free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either versions 2, or (at your option)
- *  any later version.
+ *  the Free Software Foundation, version 2.
  *
- *  This program is distributed in the hope that it will be useful
+ *  This program is distributed in the hope that it will be useful,
  *  but WITHOUT ANY WARRANTY; without even the implied warranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
  *  You should have received a copy of the GNU General Public License
- *  along with SKK, see the file COPYING.  If not, write to the Free
- *  Software Foundation Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ *  along with SKK, see the file COPYING.  If not, see
+ *  <https://www.gnu.org/licenses/>.
  */
 
 /*
@@ -2515,17 +2515,16 @@ int HTrjis(char **t,
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either versions 2, or (at your option)
- * any later version.
+ * the Free Software Foundation, version 2.
  *
- * This program is distributed in the hope that it will be useful
+ * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with SKK, see the file COPYING.  If not, write to the Free
- * Software Foundation Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with SKK, see the file COPYING.  If not, see
+ * <https://www.gnu.org/licenses/>.
  */
 
 int HTmaybekanji(int c1,

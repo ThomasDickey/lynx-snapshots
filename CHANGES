@@ -1,9 +1,18 @@
--- $LynxId: CHANGES,v 1.1280 2026/10/18 15:46:11 tom Exp $
+-- $LynxId: CHANGES,v 1.1289 2026/11/26 22:56:04 tom Exp $
 ===============================================================================
 Changes since Lynx 2.8 release
 ===============================================================================
 
-2026-10-18 (2.9.3f)
+2026-11-26 (2.9.3g)
+* build-fix for msys2, which fatuously pretends to be cygwin -TD
+* update wcwidth from xterm -TD
+* fix search-target highlighting of double-width UTF-8 characters (patch by TH)
+* review copyright notices and licenses for Debian test-package -TD
+* remove obsolete configure check for strstr -TD
+* check return code of iconv_open for CJK (report by Felix Janda) -TD
+* correct handling of FORCE_SSL_PROMPT:NO for OpenSSL (patch by Dickson Wu)
+* add po/lv.po (Latvian) from
+    http://translationproject.org/latest/lynx
 * change LYwaddnstr to use waddstr rather than waddch in the workaround for
   tab-expansion because the latter is not specified in X/Open Curses for
   multibyte characters (patch by Valery Ushakov)
