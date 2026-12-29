@@ -1,6 +1,6 @@
-.\" $LynxId: lynx.man,v 1.204 2026/11/23 00:47:32 tom Exp $
+.\" $LynxId: lynx.man,v 1.206 2026/12/29 00:16:12 tom Exp $
 .\" **************************************************************************
-.TH LYNX 1 2026-11-22 "Lynx 2.9.3g" "Lynx \(en the \fItext\fP web browser"
+.TH LYNX 1 2026-12-28 "Lynx 2.9.3h" "Lynx \(en the \fItext\fP web browser"
 .
 .ie \n(.g \{\
 .ds `` \(lq
@@ -647,7 +647,7 @@ disable underline video-attribute.
 .TP
 .B \-nozap\fR=\fIDURATION
 disables checks for \*(``z\*('' key initially
-if \fIDURATION\fP is \*(``initially\*('' 
+if \fIDURATION\fP is \*(``initially\*(''
 or completely otherwise.
 .TP
 .B \-number_fields

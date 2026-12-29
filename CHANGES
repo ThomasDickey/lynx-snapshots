@@ -1,9 +1,12 @@
--- $LynxId: CHANGES,v 1.1289 2026/11/26 22:56:04 tom Exp $
+-- $LynxId: CHANGES,v 1.1292 2026/12/29 01:16:32 tom Exp $
 ===============================================================================
 Changes since Lynx 2.8 release
 ===============================================================================
 
-2026-11-26 (2.9.3g)
+2026-12-28 (2.9.3h)
+* change LYNX_URL in makefile.in and related links in the user guide to point
+  to the top-level of the Lynx website, to resolve links for alphatoc.html
+  and cattoc.html (reports by Brian Inglis and "Mike") -TD
 * build-fix for msys2, which fatuously pretends to be cygwin -TD
 * update wcwidth from xterm -TD
 * fix search-target highlighting of double-width UTF-8 characters (patch by TH)

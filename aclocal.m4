@@ -1,4 +1,4 @@
-dnl $LynxId: aclocal.m4,v 1.379 2026/04/20 22:51:14 tom Exp $
+dnl $LynxId: aclocal.m4,v 1.380 2026/11/29 01:08:04 tom Exp $
 dnl Macros for auto-configure script.
 dnl by Thomas E. Dickey <dickey@invisible-island.net>
 dnl and Jim Spath <jspath@mail.bcpl.lib.md.us>
@@ -1428,7 +1428,7 @@ fi
 
 ])dnl
 dnl ---------------------------------------------------------------------------
-dnl CF_CHECK_FUNCDECL version: 8 updated: 2023/01/24 04:22:19
+dnl CF_CHECK_FUNCDECL version: 9 updated: 2026/11/28 20:08:04
 dnl -----------------
 dnl Check if a function is declared by including a set of include files.
 dnl Invoke the corresponding actions according to whether it is found or not.
@@ -1442,16 +1442,16 @@ AC_DEFUN([CF_CHECK_FUNCDECL],
 [
 AC_MSG_CHECKING([for $2 declaration])
 AC_CACHE_VAL(ac_cv_func_decl_$2,
-[AC_TRY_COMPILE([
+[AC_COMPILE_IFELSE([AC_LANG_PROGRAM([
 $ac_includes_default
 $1],
 [#ifndef $2
 extern	int	$2(void);
-#endif],[
-AC_TRY_COMPILE([$1],
+#endif])],[
+AC_COMPILE_IFELSE([AC_LANG_PROGRAM([$1],
 [#ifndef $2
 int	(*p)(struct cf_check_funcdecl*) = $2;
-#endif],[
+#endif])],[
 eval "ac_cv_func_decl_$2=yes"],[
 eval "ac_cv_func_decl_$2=no"])],[
 eval "ac_cv_func_decl_$2=yes"])])

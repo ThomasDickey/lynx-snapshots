@@ -1,4 +1,4 @@
-# $LynxId: makefile.in,v 1.203 2025/08/05 20:32:53 tom Exp $
+# $LynxId: makefile.in,v 1.204 2026/12/29 00:11:54 tom Exp $
 ##makefile for lynx
 
 SHELL		= @CONFIG_SHELL@
@@ -345,7 +345,7 @@ install-doc : $(DOCDIR) $(HELPDIR)
 # So we limit sed delimiters to '!' and '%', depending on the expected text.
 FIX_SED = tr '=' '"'
 
-LYNX_URL='@HOMEPAGE_URL@release/breakout'
+LYNX_URL='@HOMEPAGE_URL@'
 LYNXDOCS_URL='$(LYNX_URL)/docs/'
 LYNXHELP_URL='$(LYNX_URL)/lynx_help/'
 

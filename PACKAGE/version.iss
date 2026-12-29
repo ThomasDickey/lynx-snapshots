@@ -1,6 +1,6 @@
 ; version used for Inno Setup files.
 
-#define LYNX_VERSION "2.9.3.7"
+#define LYNX_VERSION "2.9.3.8"
 
 #define MyAppProg "Lynx"
 #define MyAppName "Lynx - web browser"
