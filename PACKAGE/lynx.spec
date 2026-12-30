@@ -1,9 +1,9 @@
-# $LynxId: lynx.spec,v 1.141 2026/12/29 00:02:01 tom Exp $
+# $LynxId: lynx.spec,v 1.142 2026/12/29 22:29:04 tom Exp $
 Summary: A text-based Web browser
 Name: lynx-dev
 Version: 2.9.3
 %global test_version 2.9.3
-Release: 9
+Release: 10
 License: GPL-2.0-only
 Group: Applications/Internet
 Source: https://invisible-island.net/archives/lynx/lynx%{test_version}.tgz
@@ -103,8 +103,8 @@ strip $RPM_BUILD_ROOT%{_bindir}/%{name}
 
 %changelog
 
-* Mon Dec 28 2026 Thomas E. Dickey
-- testing lynx 2.9.3-9
+* Tue Dec 29 2026 Thomas E. Dickey
+- testing lynx 2.9.3-10
 
 * Thu Aug 01 2024 Thomas E. Dickey
 - add zstd compression

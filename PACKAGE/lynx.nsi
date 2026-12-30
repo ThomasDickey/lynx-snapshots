@@ -1,4 +1,4 @@
-; $LynxId: lynx.nsi,v 1.115 2026/12/29 00:02:01 tom Exp $
+; $LynxId: lynx.nsi,v 1.116 2026/12/29 22:29:04 tom Exp $
 ; Script originally generated with the Venis Install Wizard, but customized.
 ; The Inno Setup script is preferred; but this can be built via cross-compiling.
 
@@ -9,8 +9,8 @@
 !define VERSION_EPOCH "2"
 !define VERSION_MAJOR "9"
 !define VERSION_MINOR "3"
-!define VERSION_LEVEL "8"
-!define VERSION_PATCH "h"
+!define VERSION_LEVEL "9"
+!define VERSION_PATCH "i"
 
 !define SUBKEY "Lynx"
 

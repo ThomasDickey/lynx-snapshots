@@ -1,4 +1,4 @@
-dnl $LynxId: configure.in,v 1.430 2026/12/29 00:02:01 tom Exp $
+dnl $LynxId: configure.in,v 1.431 2026/12/29 22:29:04 tom Exp $
 dnl
 dnl Process this file with autoconf to produce a configure script.
 dnl
@@ -34,10 +34,10 @@ dnl sale, use or other dealings in this Software without prior written
 dnl authorization.
 dnl ---------------------------------------------------------------------------
 dnl
-AC_REVISION($Revision: 1.430 $)
+AC_REVISION($Revision: 1.431 $)
 
 AC_PREREQ(2.52.20231210)
-AC_INIT(lynx,2.9.3h,lynx-dev@nongnu.org)
+AC_INIT(lynx,2.9.3i,lynx-dev@nongnu.org)
 
 AC_CONFIG_SRCDIR(userdefs.h)
 

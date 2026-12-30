@@ -1,5 +1,5 @@
 /*
- * $LynxId: HTTLS.c,v 1.25 2026/11/23 00:53:14 Dickson.Wu Exp $
+ * $LynxId: HTTLS.c,v 1.26 2026/12/29 01:46:55 Mohammed.al-Ramadany Exp $
  *
  *                          TRANSPORT LAYER SECURITY
  *
@@ -636,20 +636,19 @@ static BOOL cert_signed_gnutls(SSL * handle)
  *
  *     /CN=example.com/CN=www.example.com/C=US/L=TX/Email=alice@example.com
  *
- * We're looking for every instance of /CN=* and checking to see if any of them
- * match the hostname we're looking for.
+ * We're looking for every instance of /CN=*, to show them to the user. Do not
+ * use this to accept a certificate: other fields can contain "/CN=" too.
  *
  * Return values:
  *   0 - No CN found
- *   1 - CN found but no match
- *   2 - CN found which matches
+ *   1 - CN found
  *
  * - Nate Choe
  * */
 static int parse_cns(char *ssl_dn, char *host, char **all_cns)
 {
     int status_sslcertcheck;
-    char *cert_host, *p, *msg;
+    char *cert_host, *p;
 
     /*
      * X.509 DN validation taking ALL CN fields into account
@@ -659,9 +658,7 @@ static int parse_cns(char *ssl_dn, char *host, char **all_cns)
     /* initialise status information */
     status_sslcertcheck = 0;	/* 0 = no CN found in DN */
 
-    msg = NULL;
-
-    /* validate all CNs found in DN */
+    /* collect all CNs found in DN */
     CTRACE((tfp, "Validating CNs in '%s'\n", ssl_dn));
     while ((cert_host = strstr(ssl_dn, "/CN=")) != NULL) {
 	status_sslcertcheck = 1;	/* 1 = could not verify CN */
@@ -678,21 +675,6 @@ static int parse_cns(char *ssl_dn, char *host, char **all_cns)
 	/* verify this CN */
 	CTRACE((tfp, "Matching\n\tssl_host  '%s'\n\tcert_host '%s'\n",
 		host, cert_host));
-	if (!strcasecomp_asterisk(host, cert_host)) {
-	    status_sslcertcheck = 2;	/* 2 = verified peer */
-	    /* I think this is cool to have in the logs -TG */
-	    HTSprintf0(&msg,
-		       LY_MSG("Verified connection to %s (cert=%s)"),
-		       host, cert_host);
-	    _HTProgress(msg);
-	    FREE(msg);
-	    /* no need to continue the verification loop */
-
-	    /* Actually, we might want to continue filling in all_cns.
-	     * - Nate Choe */
-	    break;
-	}
-
 	/* add this CN to list of failed CNs */
 	if (*all_cns == NULL)
 	    HTSACopy(all_cns, "CN<");
@@ -709,49 +691,18 @@ static int parse_cns(char *ssl_dn, char *host, char **all_cns)
     return status_sslcertcheck;
 }
 
-/* Checks X.509v3 Subject Alternative Name
+/* Collects X.509v3 Subject Alternative Names, to show them to the user
  *
  * Return values are the same as parse_cns.
  * */
 static int altname_valid(X509 * peer_cert, char *host, char **all_cns)
 {
 #if defined(USE_GNUTLS_INCL)
-    unsigned int i;
-    int ret;
-    size_t size;
-    gnutls_x509_crt_t cert;
-    char buf[2048], *msg;
-
-    /* import the certificate to the x509_crt format */
-    if (gnutls_x509_crt_init(&cert) != 0) {
-	return 0;
-    }
-
-    if (gnutls_x509_crt_import(cert, peer_cert, GNUTLS_X509_FMT_DER) < 0) {
-	gnutls_x509_crt_deinit(cert);
-	return 0;
-    }
-
-    ret = 0;
-    for (i = 0; ret >= 0; ++i) {
-	size = sizeof(buf);
-	ret = gnutls_x509_crt_get_subject_alt_name(cert, i, buf, &size, NULL);
-	if (strcasecomp_asterisk(host, buf) != 0) {
-	    continue;
-	}
-	msg = NULL;
-	HTSprintf0(&msg,
-		   LY_MSG("Verified connection to %s (subj=%s)"),
-		   host, buf);
-	_HTProgress(msg);
-	FREE(msg);
-	return 2;
-    }
     return 0;
 #elif defined(USE_OPENSSL_INCL)
     STACK_OF(GENERAL_NAME) * gens;
     int i, numalts, result;
-    char *cert_host, *msg;
+    char *cert_host;
 
     gens = (STACK_OF(GENERAL_NAME) *)
 	X509_get_ext_d2i(peer_cert, NID_subject_alt_name, NULL, NULL);
@@ -780,19 +731,6 @@ static int altname_valid(X509 * peer_cert, char *host, char **all_cns)
 	result = 1;		/* got at least one */
 	/* verify this SubjectAltName (see parse_cns) */
 	cert_host = StripIpv6Brackets(cert_host);
-	if (!(gn->type == GEN_IPADD ? strcasecomp :
-	      strcasecomp_asterisk) (host, cert_host)) {
-	    result = 2;
-	    msg = NULL;
-	    HTSprintf0(&msg,
-		       LY_MSG("Verified connection to %s (subj=%s)"),
-		       host, cert_host);
-	    _HTProgress(msg);
-	    FREE(msg);
-	    if (gn->type == GEN_IPADD)
-		free(cert_host);
-	    break;
-	}
 	/* add to list of failed CNs */
 	if (*all_cns == NULL)
 	    HTSACopy(all_cns, "SAN<");
@@ -820,6 +758,31 @@ static int altname_valid(X509 * peer_cert, char *host, char **all_cns)
     (void) all_cns;
 }
 
+/* Decides whether the certificate is valid for the host. The TLS library does
+ * this: it knows the types of the names, embedded null bytes, IP addresses, and
+ * when the common name may be used. */
+static BOOL host_matches_cert(X509 * peer_cert, const char *host)
+{
+#if defined(USE_GNUTLS_INCL)
+    gnutls_x509_crt_t cert;
+    BOOL result = FALSE;
+
+    if (gnutls_x509_crt_init(&cert) != 0)
+	return FALSE;
+    if (gnutls_x509_crt_import(cert, peer_cert, GNUTLS_X509_FMT_DER) >= 0)
+	result = (BOOL) (gnutls_x509_crt_check_hostname(cert, host) != 0);
+    gnutls_x509_crt_deinit(cert);
+    return result;
+#elif defined(USE_OPENSSL_INCL)
+    return (BOOL) (X509_check_ip_asc(peer_cert, host, 0) == 1
+		   || X509_check_host(peer_cert, host, 0, 0, NULL) == 1);
+#else
+    (void) peer_cert;
+    (void) host;
+    return FALSE;
+#endif
+}
+
 static BOOL cert_valid(SSL * handle, char *host)
 {
     X509 *peer_cert;		/* The peer certificate */
@@ -835,6 +798,15 @@ static BOOL cert_valid(SSL * handle, char *host)
 #endif
 
     peer_cert = (X509 *) SSL_get_peer_certificate(handle);
+    if (peer_cert != NULL && host_matches_cert(peer_cert, host)) {
+	msg = NULL;
+	HTSprintf0(&msg,
+		   LY_MSG("Verified connection to %s (cert=%s)"),
+		   host, host);
+	_HTProgress(msg);
+	FREE(msg);
+	goto success;
+    }
     X509_NAME_oneline(X509_get_subject_name(peer_cert),
 		      ssl_dn, (int) sizeof(ssl_dn));
 
@@ -857,8 +829,6 @@ static BOOL cert_valid(SSL * handle, char *host)
 			  LY_MSG("SSL error:host(%s)!=cert(%s)-Continue?"),
 			  host, all_cns);
 	break;
-    case 2:
-	goto success;
     default:
 	msg = NULL;
 	break;

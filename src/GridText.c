@@ -1,5 +1,5 @@
 /*
- * $LynxId: GridText.c,v 1.382 2026/11/26 14:36:44 Takeshi.Hataguchi Exp $
+ * $LynxId: GridText.c,v 1.385 2026/12/30 00:19:41 tom Exp $
  *
  *		Character grid hypertext object
  *		===============================
@@ -1858,7 +1858,19 @@ static void display_title(const HText *text)
 	if (i <= 0) {		/* no room at all */
 	    title[0] = '\0';
 	} else {
-	    strcpy(title + LYstrFittable(title, i), "...");
+	    static char dots[] = "...";
+	    size_t have = strlen(title);
+
+	    /* the StrAllocCopy calls allocated space for an existing string */
+	    if (have > sizeof(dots)) {
+		int next = LYstrFittable(title, i);
+
+		if (next < 0)
+		    next = 0;
+		else if ((size_t) next > have - sizeof(dots))
+		    next = (int) (have - sizeof(dots));
+		strcpy(title + next, dots);
+	    }
 	}
 	i = 0;
     }
@@ -8447,6 +8459,9 @@ void print_wwwfile_to_fd(FILE *fp,
 		}
 		off2 += (int) temp_len;
 		byte_offset += (int) temp_len;
+		/* Option labels are already stored as bytes in the line buffer. */
+		if (cur->type == F_OPTION_LIST_TYPE)
+		    byte_num += (int) temp_len - 1;
 		if ((off2 >= cur->size) &&
 		    (off2 >= cur->length || F_TEXTLIKE(cur->type))) {
 		    in_field = -1;

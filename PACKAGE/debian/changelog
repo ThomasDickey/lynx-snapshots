@@ -1,8 +1,8 @@
-lynx-dev (2.9.3+8) unstable; urgency=low
+lynx-dev (2.9.3+9) unstable; urgency=low
 
   * maintenance updates
 
- -- Thomas E. Dickey <dickey@invisible-island.net>  Mon, 28 Dec 2026 19:02:01 -0500
+ -- Thomas E. Dickey <dickey@invisible-island.net>  Tue, 29 Dec 2026 17:29:04 -0500
 
 lynx-dev (2.8.8dev.16) unstable; urgency=high
 
